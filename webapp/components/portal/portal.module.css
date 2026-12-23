@@ -51,5 +51,9 @@
 .filterMenuActions button{border:0;color:#325d45;background:none;font-weight:700;font-size:12px;cursor:pointer;padding:5px}
 .filterBanner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;margin:0 0 11px;border:1px solid #a52833;background:#b32632;color:white;border-radius:6px;font-size:13px}
 .filterBanner a{font-weight:750;text-decoration:underline;text-underline-offset:3px;color:white}
-@media(max-width:1000px){.filterGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.filterGrid>.save{grid-column:1/-1;justify-self:start}}
+ .filterActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filterActions .save,.clearFilters{white-space:nowrap}
+.clearFilters{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 15px;border:1px solid #c5cec7;border-radius:6px;color:#335344;background:white;font-size:13px;font-weight:700}
+.clearFilters:hover{background:#edf1e9;border-color:#8fa398}
+@media(max-width:1000px){.filterGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.filterGrid>.filterActions{grid-column:1/-1;justify-self:start}}
 @media(max-width:450px){.filterGrid{gap:8px}.filterGrid select,.filterDropdown summary{font-size:12px;padding-inline:7px}.filterMenu{left:auto;right:0}}

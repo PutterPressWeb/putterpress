@@ -23,7 +23,7 @@ export default function SubscribersView({rows=[],count=0,source='registered',q='
      <input id="q" name="q" defaultValue={q} placeholder={original?'Search recipient, club or postcode':'Search by name'} maxLength={100}/><button type="submit" className={styles.save}>Search</button>
      <span>{fmt(count)} {original?'subscription records':admins?'admin invitations':'reader accounts'}</span>
     </div>
-    {original&&<SubscriberFilters key={filterKey} filters={filters} options={filterOptions}/>}
+    {original&&<SubscriberFilters key={filterKey} filters={filters} options={filterOptions} clearHref={clearHref}/>}
    </form>
    {filterCount>0&&<div role="status" className={styles.filterBanner}><strong>{filterCount} filter{filterCount===1?'':'s'} selected</strong><a href={clearHref}>Clear filters</a></div>}
    {error?<p className={styles.error}>Unable to load records. Please try again.</p>:rows.length?<>

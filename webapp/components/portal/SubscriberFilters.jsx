@@ -1,7 +1,7 @@
 'use client';
 import {useState,useRef} from 'react';
 import styles from './portal.module.css';
-export default function SubscriberFilters({filters,options}){
+export default function SubscriberFilters({filters,options,clearHref}){
  const [jobs,setJobs]=useState(filters.jobs);
  const [open,setOpen]=useState(false);
  const details=useRef(null);
@@ -19,6 +19,6 @@ export default function SubscriberFilters({filters,options}){
   </div>
   <div><label htmlFor="registered-filter">Registered</label><select id="registered-filter" name="registered" defaultValue={filters.registered}><option value="">All records</option><option value="yes">Registered</option><option value="no">Not registered</option></select></div>
   <div><label htmlFor="club-filter">Club match</label><select id="club-filter" name="club" defaultValue={filters.club}><option value="">All club matches</option><option value="matched">Matched to a club</option><option value="unmatched">Not matched to a club</option><optgroup label="Match category">{options.matches.map(m=><option key={m} value={'status:'+m}>{m}</option>)}</optgroup></select></div>
-  <button type="submit" className={styles.save}>Apply filters</button>
+  <div className={styles.filterActions}><button type="submit" className={styles.save}>Apply filters</button><a className={styles.clearFilters} href={clearHref}>Clear filters</a></div>
  </div>
 }
