@@ -62,3 +62,21 @@
 @media(max-width:1300px){.filterGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.filterGrid>.filterActions{justify-self:start}.readerFilterGrid{grid-template-columns:minmax(180px,260px) auto}}
 @media(max-width:760px){.filterGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.filterGrid>.filterActions{grid-column:1/-1;justify-self:start}}
 @media(max-width:450px){.filterGrid{gap:8px}.filterGrid select,.filterDropdown summary{font-size:12px;padding-inline:7px}.filterGrid>div:nth-child(even) .filterMenu{left:auto;right:0}}
+
+/* Reconciliation and record review */
+.matchTabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.matchTabs a{padding:11px 14px;background:#fff;border:1px solid var(--line);border-radius:7px;color:#43534c;font-weight:700;font-size:13px}
+.matchTabs a.matchTabActive{color:#fff;background:#23483a;border-color:#23483a}
+.reviewLink{color:#2b644d;font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.reviewTitle{margin:19px 0 22px}.reviewTitle h2{font-size:25px;line-height:1.3}.reviewTitle h2 span{color:var(--muted);font-weight:500;font-size:18px}.reviewTitle p{font-size:13px;color:var(--muted);margin:6px 0}
+.reviewSubhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 10px}.reviewSubhead h2{margin:0}.reviewSubhead>span{font-size:12px;color:var(--muted)}
+.matchForm,.recordEditor{max-width:900px}.recordChoices,.clubChoices{display:grid;gap:8px;margin-bottom:20px}
+.recordChoice,.clubChoice{display:flex;align-items:flex-start;gap:11px;border:1px solid var(--line);border-radius:7px;padding:12px 13px;cursor:pointer;background:#fff;font-size:14px}
+.recordChoice input,.clubChoice input{flex-shrink:0;width:19px;height:19px;margin:2px 0 0;accent-color:#2c6856}
+.recordChoice>span,.clubChoice>span{flex:1;min-width:0;overflow-wrap:anywhere}.recordChoice small,.clubChoice small{display:block;font-size:12px;color:var(--muted);line-height:1.4;margin:5px 0 0}
+.clubChoice.choiceOn{border-color:#3b795e;background:#f0f6ed}.clubChoice .matchEvidence{color:#586953}.guessTag{display:inline-block;margin-top:8px;background:#e8f0de;color:#34573b;padding:4px 7px;border-radius:4px;font-size:11px;font-weight:700}
+.editField{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:700;color:#43534c;min-width:0;line-height:1.3}
+.editField input,.editField textarea{background:#fff;border:1px solid #c5cec7;border-radius:6px;padding:10px 11px;min-height:44px;width:100%;font:inherit;color:var(--ink);font-weight:400}
+.editField textarea{min-height:90px;resize:vertical}.recordEditor{display:grid;gap:15px}.editGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.editWide{grid-column:1/-1}
+.editActions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.historyDetails{padding:14px 0;border-top:1px solid var(--line);margin-top:22px}.historyDetails summary{cursor:pointer;color:#325d45;font-size:14px;font-weight:700}.historyDetails dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.historyDetails dt{font-size:12px;color:var(--muted)}.historyDetails dd{font-size:13px;color:var(--ink);margin:4px 0;overflow-wrap:anywhere}.historyRow{border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}
+@media(max-width:760px){.editGrid{grid-template-columns:1fr}.reviewTitle h2{font-size:22px}.historyDetails dl{grid-template-columns:1fr}}

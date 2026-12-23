@@ -45,7 +45,7 @@ export default function SubscriberTable({rows,source,q,sort,dir,filters,preview}
      {open&&<tr className={styles.recordDetail}><td colSpan={columns.length}><dl>
       {columns.map(c=><div key={c.key}><dt>{original&&c.key==='match'?'Provisional club match':c.label}</dt><dd>{values[c.key]}</dd></div>)}
       {original&&<><div><dt>Registered</dt><dd>{row.is_registered?"Yes":"No"}</dd></div><div><dt>Postcode</dt><dd>{row.postcode||'—'}</dd></div><div><dt>Provisional club UID</dt><dd>{row.suggested_club_uid||'—'}</dd></div></>}
-     </dl></td></tr>}
+     </dl>{original&&!preview&&<div className={styles.editActions} style={{marginTop:16}}><a className={styles.reviewLink} href={'/admin/subscribers/'+row.id}>Edit record →</a><a className={styles.reviewLink} href={'/admin/matching?record='+row.id}>Review club match →</a></div>}</td></tr>}
     </Fragment>
    })}</tbody>
   </table>
