@@ -13,7 +13,7 @@ export default async function Dashboard(){
  const target=adminRouteForRoles(account.roles);if(target)redirect(target);
  const r=await ownDeliveryRecords(account.user.id);
  return <AuthShell title="Your account" subtitle="Manage your existing magazine deliveries.">
-  {r.error?<p className={styles.error}>Unable to load your delivery details.</p>:r.data?.length?<div className={styles.recordChoices}>{r.data.map(row=><div className={styles.clubChoice} key={row.id}><span><strong>{formatSubscription(row)}</strong><small>{row.club_name||'Club not specified'}</small><small>{row.address||'No postal address'}</small><a className={styles.reviewLink} href={'/dashboard/records/'+row.id}>Edit delivery details →</a></span></div>)}</div>:<p className={styles.notebox}>No verified existing mailing records are linked to your account yet.</p>}
+  {r.error?<p className={styles.error}>Unable to load your delivery details.</p>:r.data?.length?<div className={styles.recordChoices}>{r.data.map(row=><div className={styles.clubChoice} key={row.id}><span><strong>{formatSubscription(row)}</strong><small>{row.linked_club_name||row.club_name||'Club not specified'}</small><small>{row.address||'No postal address'}</small><a className={styles.reviewLink} href={'/dashboard/records/'+row.id}>Edit delivery details →</a></span></div>)}</div>:<p className={styles.notebox}>No verified existing mailing records are linked to your account yet.</p>}
   <form action={signOut}><button className={styles.primary}>Log out</button></form>
  </AuthShell>
 }

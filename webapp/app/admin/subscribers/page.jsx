@@ -17,8 +17,8 @@ export default async function SubscribersPage({searchParams}){
  const opts=source==='original'?await db.rpc('portal_original_filter_options',{actor:account.user.id}):null;
  const filterOptions=opts?.data||{jobs:[],matches:[]};
  const filters=source!=='admins'?parseSubscriberFilters(params,filterOptions,source):emptySubscriberFilters;
- let query=db.from(table).select(source==='original'?'id,recipient_name,email,club_name,job_title,address,postcode,magazine,medium,imported_at,suggested_club_uid,club_match_status,is_registered':source==='admins'?'display_name,email,active,activated_at,invited_at':'user_id,full_name,email,club_name,job_title,registered_at,portal_subscriptions(magazine,medium,status)'+registeredSubscriptionSelect(filters),{count:'exact'});
- if(q)query=source==='original'?query.or('recipient_name.ilike.*'+q+'*,club_name.ilike.*'+q+'*,postcode.ilike.*'+q+'*'):query.ilike(name,'%'+q+'%');
+ let query=db.from(table).select(source==='original'?'id,recipient_name,email,club_name,linked_club_name,display_club_name,linked_club_postcode,match_evidence,web_evidence_url,job_title,address,postcode,magazine,medium,imported_at,suggested_club_uid,club_match_status,is_registered':source==='admins'?'display_name,email,active,activated_at,invited_at':'user_id,full_name,email,club_name,job_title,registered_at,portal_subscriptions(magazine,medium,status)'+registeredSubscriptionSelect(filters),{count:'exact'});
+ if(q)query=source==='original'?query.or('recipient_name.ilike.*'+q+'*,club_name.ilike.*'+q+'*,display_club_name.ilike.*'+q+'*,postcode.ilike.*'+q+'*'):query.ilike(name,'%'+q+'%');
  if(source==='original')query=filterOriginalSubscribers(query,filters);
  if(source==='registered')query=filterRegisteredSubscribers(query,filters);
  const r=opts?.error||source==='original'&&!opts?.data?{data:[],count:0,error:true}:await orderSubscribers(query,source,sort,dir).range((page-1)*50,page*50-1);

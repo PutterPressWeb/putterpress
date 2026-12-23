@@ -14,9 +14,9 @@ export default async function EditOwnRecord({params,searchParams}){
  const r=await ownDeliveryRecord(account.user.id,id);
  if(!r.data)notFound();
  // Only return form fields explicitly permitted for reader self-service.
- const {recipient_name,job_title,address,postcode,club_name,magazine,medium,manual_revision_id}=r.data;
+ const {recipient_name,job_title,address,postcode,club_name,linked_club_name,magazine,medium,manual_revision_id}=r.data;
  return <AuthShell title="Update delivery details" subtitle="Change the details for your existing subscription.">
   {['saved','unchanged'].includes(p.saved)&&<p className={styles.notebox} role="status">{p.saved==='saved'?'Changes saved.':'No changes needed.'}</p>}
-  <RecordEditor key={manual_revision_id||'original'} record={{id,recipient_name,job_title,address,postcode,club_name,magazine,medium,manual_revision_id}} action={saveOwnRecord} accountEmail={account.user.email}/>
+  <RecordEditor key={manual_revision_id||'original'} record={{id,recipient_name,job_title,address,postcode,club_name:linked_club_name||club_name,magazine,medium,manual_revision_id}} action={saveOwnRecord} accountEmail={account.user.email}/>
  </AuthShell>
 }

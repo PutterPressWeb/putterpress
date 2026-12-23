@@ -10,7 +10,7 @@ export default function RecordEditor({record,action,admin=false,accountEmail}){
   <div className={styles.editGrid}>
    <label className={styles.editField}>Recipient name<input name="recipient_name" required maxLength={200} defaultValue={record.recipient_name||''}/></label>
    <label className={styles.editField}>Job title<input name="job_title" maxLength={150} defaultValue={record.job_title||''}/></label>
-   {admin?<><label className={styles.editField}>Contact email<input name="email" type="email" maxLength={254} defaultValue={record.email||''}/></label><label className={styles.editField}>Club / organisation<input name="club_name" maxLength={300} defaultValue={record.club_name||''}/></label></>:<>
+   {admin?<><label className={styles.editField}>Contact email<input name="email" type="email" maxLength={254} defaultValue={record.email||''}/></label><label className={styles.editField}>Club / organisation (mailing list)<input name="club_name" maxLength={300} defaultValue={record.club_name||''}/></label></>:<>
     <div><span className={styles.small}>Account email (verified)</span><p>{accountEmail}</p></div><div><span className={styles.small}>Club / organisation</span><p>{record.club_name||'Not specified'}</p></div>
    </>}
    <label className={styles.editField+' '+styles.editWide}>Mailing address<textarea name="address" maxLength={2000} required={record.medium==='print'} defaultValue={record.address||''} rows={4}/></label>

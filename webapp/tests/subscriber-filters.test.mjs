@@ -35,7 +35,7 @@ test('combined filters run before sort and pagination, with quoted job titles',a
  assert.equal(url.searchParams.get('filter_job_title'),'in.('+JSON.stringify('Manager, deputy "A"')+',"Head greenkeeper")');
  assert.equal(url.searchParams.get('filter_club_match'),'eq.Exact match');
  assert.equal(url.searchParams.get('offset'),'50');
- assert.equal(url.searchParams.get('order'),'club_name.desc.nullslast,id.asc.nullslast');
+ assert.equal(url.searchParams.get('order'),'display_club_name.desc.nullslast,id.asc.nullslast');
 });
 test('registration and provisional club match are independent',()=>{
  const rows=[{id:1,email:'a@example.invalid',job_title:'Head greenkeeper',suggested_club_uid:'ABC',club_match_status:'Exact match',is_registered:false},{id:2,email:null,job_title:'General manager',club_match_status:'Possible match',is_registered:true},{id:3,email:null,job_title:null}];

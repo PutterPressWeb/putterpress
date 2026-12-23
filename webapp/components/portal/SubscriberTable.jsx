@@ -10,7 +10,7 @@ function displayValues(row,source){
  const original=source==='original',admins=source==='admins';
  return {
   name:row.full_name||row.recipient_name||row.display_name||'Not specified',
-  email:row.email||'—',club:row.club_name||'—',job:row.job_title||'—',
+  email:row.email||'—',club:row.linked_club_name||row.club_name||'—',job:row.job_title||'—',
   address:row.address||row.postcode||'—',match:row.club_match_status||'—',
   publication:original?publication(row):row.portal_subscriptions?.length?row.portal_subscriptions.map(s=>publication(s,true)).join('; '):'—',
   status:!row.active?'Disabled':row.activated_at?'Active':'Pending setup',
@@ -44,7 +44,7 @@ export default function SubscriberTable({rows,source,q,sort,dir,filters,preview}
      </td>)}</tr>
      {open&&<tr className={styles.recordDetail}><td colSpan={columns.length}><dl>
       {columns.map(c=><div key={c.key}><dt>{original&&c.key==='match'?'Provisional club match':c.label}</dt><dd>{values[c.key]}</dd></div>)}
-      {original&&<><div><dt>Registered</dt><dd>{row.is_registered?"Yes":"No"}</dd></div><div><dt>Postcode</dt><dd>{row.postcode||'—'}</dd></div><div><dt>Provisional club UID</dt><dd>{row.suggested_club_uid||'—'}</dd></div></>}
+      {original&&<><div><dt>Registered</dt><dd>{row.is_registered?"Yes":"No"}</dd></div><div><dt>Postcode</dt><dd>{row.postcode||'—'}</dd></div><div><dt>Provisional club UID</dt><dd>{row.suggested_club_uid||'—'}</dd></div>{row.linked_club_name&&row.club_name!==row.linked_club_name&&<div><dt>Original mailing organisation</dt><dd>{row.club_name||'—'}</dd></div>}{row.linked_club_postcode&&<div><dt>Club postcode</dt><dd>{row.linked_club_postcode}</dd></div>}{row.match_evidence&&<div><dt>Match evidence</dt><dd>{row.match_evidence}{row.web_evidence_url&&<><br/><a className={styles.reviewLink} href={row.web_evidence_url} target="_blank" rel="noopener noreferrer">Research source ↗</a></>}</dd></div>}</>}
      </dl>{original&&!preview&&<div className={styles.editActions} style={{marginTop:16}}><a className={styles.reviewLink} href={'/admin/subscribers/'+row.id}>Edit record →</a><a className={styles.reviewLink} href={'/admin/matching?record='+row.id}>Review club match →</a></div>}</td></tr>}
     </Fragment>
    })}</tbody>

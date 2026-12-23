@@ -6,7 +6,7 @@ const columns={
  original:[
   column('name','Name',160,['recipient_name']),
   column('email','Email',145,['email']),
-  column('club','Club',175,['club_name']),
+  column('club','Club',175,['display_club_name']),
   column('job','Job title',125,['job_title']),
   column('address','Mailing address',235,['address']),
   column('match','Club match',135,['club_match_status','suggested_club_uid']),
@@ -63,7 +63,7 @@ export function sortSubscriberSamples(rows,source,key,direction){
  const orders=subscriberOrder(source,key,direction);
  return [...rows].sort((a,b)=>{
   for(const {column,ascending,nullsFirst} of orders){
-   const x=a[column],y=b[column];
+   const x=column==='display_club_name'?(a.display_club_name??a.club_name):a[column],y=column==='display_club_name'?(b.display_club_name??b.club_name):b[column];
    if(x==null||y==null){if(x==null&&y==null)continue;return x==null?(nullsFirst?-1:1):(nullsFirst?1:-1)}
    const comp=String(x).localeCompare(String(y),'en-GB');
    if(comp)return ascending?comp:-comp;

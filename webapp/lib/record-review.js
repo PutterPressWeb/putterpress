@@ -3,7 +3,7 @@ import {normalizeEmail} from './portal-config.js';
 export const validRecordId=value=>typeof value==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 export const validGroupId=value=>typeof value==='string'&&/^[0-9a-f]{32}$/.test(value);
 export const validClubUid=value=>typeof value==='string'&&/^GOLF-[A-Z]+-[0-9]+$/.test(value);
-export const recordFields='id,recipient_name,email,club_name,job_title,address,postcode,magazine,medium,suggested_club_uid,club_match_status,manual_revision_id,matching_group_key';
+export const recordFields='id,recipient_name,email,club_name,linked_club_name,linked_club_postcode,match_evidence,web_evidence_url,display_club_name,job_title,address,postcode,magazine,medium,suggested_club_uid,club_match_status,manual_revision_id,matching_group_key';
 export const clubFields='uid,club_name,postcode,nation,address,operating_status,website';
 export const recordEditError=result=>({
  conflict:'This record changed while you were editing. Reload it before trying again.',
