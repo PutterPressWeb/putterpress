@@ -56,7 +56,7 @@ export function subscriberHref({preview=false,source='registered',q='',sort='nam
   ...(preview?{tab:'Users & subscribers'}:{}),source:subscriberSource(source),q,
   sort:normalized.sort,dir:normalized.dir,page:String(page)
  });
- if(source==='original')appendSubscriberFilters(params,filters);
+ if(source==='original'||source==='registered')appendSubscriberFilters(params,filters);
  return (preview?'/admin-preview':'/admin/subscribers')+'?'+params;
 }
 export function sortSubscriberSamples(rows,source,key,direction){

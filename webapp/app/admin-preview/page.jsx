@@ -6,7 +6,7 @@ import SubscribersView from '../../components/portal/SubscribersView';
 import {enquiryOptions} from '../../lib/contact-options';
 import {subscriberSource,subscriberSort,sortSubscriberSamples} from '../../lib/subscriber-list';
 import {searchTerm} from '../../lib/portal-config';
-import {emptySubscriberFilters,parseSubscriberFilters,filterSubscriberSamples} from '../../lib/subscriber-filters';
+import {emptySubscriberFilters,parseSubscriberFilters,filterSubscriberSamples,filterRegisteredSamples} from '../../lib/subscriber-filters';
 export const dynamic='force-dynamic';
 export const metadata={title:'Administration design preview | Putter Press',robots:{index:false,follow:false}};
 const demo={registered_users:614,circulation:[{magazine:'tgb',medium:'print',original:3200,registered:480,matched:400},{magazine:'tgb',medium:'digital',original:1900,registered:390,matched:270},{magazine:'gk',medium:'print',original:1600,registered:240,matched:190},{magazine:'gk',medium:'digital',original:1200,registered:330,matched:180}],job_titles:[{title:'Club manager',count:232},{title:'Head greenkeeper',count:168},{title:'Course manager',count:84},{title:'Golf professional',count:74},{title:'Other',count:56}],original_job_titles:[{title:'Club manager',count:2980},{title:'Head greenkeeper',count:2050},{title:'Course manager',count:1160},{title:'Golf professional',count:810},{title:'Other / unspecified',count:900}]};
@@ -25,8 +25,8 @@ export default async function Preview({searchParams}){
  const q=searchTerm(p.q);
  const items=source==='registered'?sample:source==='original'?originalSample:[{display_name:'Example Administrator',email:'admin@example.com',active:true,invited_at:'2026-12-23'}];
  const filterOptions={jobs:[...new Set(originalSample.map(r=>r.job_title||'Not specified'))].sort(),matches:[...new Set(originalSample.map(r=>r.club_match_status||'Not specified'))].sort()};
- const filters=source==='original'?parseSubscriberFilters(p,filterOptions):emptySubscriberFilters;
- const filtered=source==='original'?filterSubscriberSamples(items,filters):items;
+ const filters=source!=='admins'?parseSubscriberFilters(p,filterOptions,source):emptySubscriberFilters;
+ const filtered=source==='original'?filterSubscriberSamples(items,filters):source==='registered'?filterRegisteredSamples(items,filters):items;
  const rows=sortSubscriberSamples(q?filtered.filter(x=>[x.display_name,x.full_name,x.recipient_name,x.club_name,x.postcode].some(v=>String(v||'').toLowerCase().includes(q.toLowerCase()))):filtered,source,sort,dir);
  return <AdminShell preview account={{name:'Example Admin'}} active={active}>{active==='Contact routing'?<ContactRouting preview rows={enquiryOptions.map(([enquiry])=>({enquiry,active:true,recipient:enquiry+'@example.com'}))}/>:active==='Users & subscribers'?<SubscribersView preview rows={rows} count={rows.length} source={source} q={q} sort={sort} dir={dir} filters={filters} filterOptions={filterOptions}/>:<DashboardView summary={demo}/>}</AdminShell>;
 }

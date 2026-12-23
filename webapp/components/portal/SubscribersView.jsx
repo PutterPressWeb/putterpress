@@ -8,7 +8,7 @@ export default function SubscribersView({rows=[],count=0,source='registered',q='
  const base=preview?'/admin-preview':'/admin/subscribers';
  const href=(s,p=1)=>subscriberHref({preview,source:s,q:s===source?q:'',sort:s===source?sort:'name',dir:s===source?dir:'asc',filters:s===source?filters:emptySubscriberFilters,page:p});
  const original=source==='original',admins=source==='admins';
- const filterCount=original?countSubscriberFilters(filters):0;
+ const filterCount=admins?0:countSubscriberFilters(filters);
  const filterKey=JSON.stringify(filters);
  const clearHref=subscriberHref({preview,source,q,sort,dir});
  return <>
@@ -23,7 +23,7 @@ export default function SubscribersView({rows=[],count=0,source='registered',q='
      <input id="q" name="q" defaultValue={q} placeholder={original?'Search recipient, club or postcode':'Search by name'} maxLength={100}/><button type="submit" className={styles.save}>Search</button>
      <span>{fmt(count)} {original?'subscription records':admins?'admin invitations':'reader accounts'}</span>
     </div>
-    {original&&<SubscriberFilters key={filterKey} filters={filters} options={filterOptions} clearHref={clearHref}/>}
+    {!admins&&<SubscriberFilters key={source+filterKey} source={source} filters={filters} options={filterOptions} clearHref={clearHref}/>}
    </form>
    {filterCount>0&&<div role="status" className={styles.filterBanner}><strong>{filterCount} filter{filterCount===1?'':'s'} selected</strong><a href={clearHref}>Clear filters</a></div>}
    {error?<p className={styles.error}>Unable to load records. Please try again.</p>:rows.length?<>
