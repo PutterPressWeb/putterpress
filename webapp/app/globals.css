@@ -180,3 +180,9 @@
 
 /* Web application contact form */
 .contact-form button:disabled{opacity:.55;cursor:not-allowed;transform:none}.contact-form .turnstile-widget{margin-bottom:20px;max-width:100%;overflow:hidden}.form-feedback[data-error="true"]{color:#ffb5a7}.contact-form .form-note a{text-decoration:underline}.contact-form :disabled{opacity:.75}.form-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+/* Account entry is visible even when the mobile navigation is collapsed. */
+.header-actions{display:flex;gap:clamp(18px,2.5vw,36px);align-items:center}
+.header-login{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid #c6f21d;color:#c6f21d;font-weight:800;letter-spacing:.09em;font-size:12px;white-space:nowrap}
+.header-login:hover,.header-login:focus-visible{background:#c6f21d;color:#091119}
+@media(max-width:1050px){.header-actions{gap:15px}.header-actions .nav{gap:17px}.header-login{padding:0 11px}}
+@media(max-width:760px){.header-actions{gap:12px}.header-actions .menu-toggle{order:2}.header-actions .header-login{order:1;min-height:38px;padding:0 11px;font-size:11px}.header-actions .nav{gap:0}}

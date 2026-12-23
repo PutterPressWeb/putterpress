@@ -1,0 +1,11 @@
+import styles from './portal.module.css';
+import {signOut} from '../../app/login/actions';
+const nav=[['Overview',''],['Contact routing','/contact'],['Users & subscribers','/subscribers']];
+function Icon({type}){
+ const paths={Overview:<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>,'Contact routing':<><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></>,'Users & subscribers':<><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></>};
+ return <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[type]}</svg>
+}
+export default function AdminShell({account,active,children,preview=false}){
+ const base=preview?'/admin-preview':'/admin';
+ return <div className={styles.adminPage}><aside className={styles.sidebar}><a href="/" className={styles.logo}><img alt="" src="/assets/logo.svg" width="53" height="30"/><strong>PUTTER<br/>PRESS</strong></a><p className={styles.sidebarLabel}>ADMINISTRATION</p><nav aria-label="Administration">{nav.map(([label,route])=><a href={preview?base+'?tab='+encodeURIComponent(label):base+route} aria-current={active===label?'page':undefined} className={active===label?styles.navActive:''} key={label}><Icon type={label}/>{label}</a>)}</nav><div className={styles.sidebarBottom}><a href="/">View website ↗</a>{!preview&&<form action={signOut}><button>Log out</button></form>}</div></aside><main className={styles.adminMain}><header className={styles.adminTop}><div><span className={styles.breadcrumb}>Putter Press <span> / </span> Administration</span></div><div className={styles.account}><span className={styles.avatar}>{account.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</span><span><strong>{account.name}</strong><small>{preview?'Example account':'Administrator'}</small></span></div></header>{preview&&<div className={styles.previewBanner}>Design preview · Illustrative figures and records only. Live data and changes require authenticated access.</div>}<div className={styles.adminContent}>{children}</div></main></div>
+}

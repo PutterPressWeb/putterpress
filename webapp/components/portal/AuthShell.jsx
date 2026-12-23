@@ -1,0 +1,4 @@
+import styles from './portal.module.css';
+export default function AuthShell({children,title,subtitle}){
+ return <div className={styles.authPage}><header className={styles.authHeader}><a href="/" className={styles.logo}><img src="/assets/logo.svg" width="52" height="31" alt=""/><strong>PUTTER<br/>PRESS</strong></a><a href="/">Back to website ↗</a></header><main className={styles.authGrid}><section className={styles.authVisual}><div className={styles.authVisualContent}><div className={styles.mastheads}><span>The Golf<br/>Business<span>.</span></span><i/><span>GreenKeeping<span>.</span></span></div><h1>Your Putter Press account.</h1><p>One place to manage your relationship with our publications.</p></div></section><section className={styles.authCard}><div className={styles.authContent}><h2>{title}</h2><p className={styles.muted}>{subtitle}</p>{children}</div></section></main></div>;
+}
