@@ -1,12 +1,26 @@
 import styles from './portal.module.css';
-import {magazineNames} from '../../lib/portal-config';
+import SubscriberTable from './SubscriberTable';
+import {subscriberHref} from '../../lib/subscriber-list';
 const fmt=n=>n?.toLocaleString('en-GB')??'0';
-function formatDate(value){return value?new Date(value).toLocaleDateString('en-GB'):'—'}
-export default function SubscribersView({rows=[],count=0,source='registered',q='',page=1,preview=false,error=false}){
+export default function SubscribersView({rows=[],count=0,source='registered',q='',page=1,sort='name',dir='asc',preview=false,error=false}){
  const base=preview?'/admin-preview':'/admin/subscribers';
- const href=(s,p=1)=>base+'?'+new URLSearchParams({...preview?{tab:'Users & subscribers'}:{},source:s,q,page:String(p)});
+ const href=(s,p=1)=>subscriberHref({preview,source:s,q:s===source?q:'',sort:s===source?sort:'name',dir:s===source?dir:'asc',page:p});
  const original=source==='original',admins=source==='admins';
- return <><div className={styles.pageHeading}><div><p className={styles.kicker}>Reader records</p><h1>Users & subscribers</h1><p>Browse registered accounts and the original circulation records separately.</p></div></div><section className={styles.panel}><div className={styles.tabs}>{[['registered','Registered readers'],['original','Original subscribers'],['admins','Administrators']].map(([id,label])=><a key={id} href={href(id)} aria-current={source===id?'page':undefined} className={source===id?styles.tabActive:''}>{label}</a>)}</div><form className={styles.searchRow} action={base}><input type="hidden" name="source" value={source}/>{preview&&<input type="hidden" name="tab" value="Users & subscribers"/>}<label htmlFor="q" className={styles.visuallyHidden}>{original?"Search by recipient, club or postcode":"Search by name"}</label><input id="q" name="q" defaultValue={q} placeholder={original?"Search recipient, club or postcode":"Search by name"} maxLength={100}/><button type="submit" className={styles.save}>Search</button><span>{fmt(count)} {original?'subscription records':admins?'admin invitations':'reader accounts'}</span></form>
- {error?<p className={styles.error}>Unable to load records. Please try again.</p>:rows.length?<><div className={styles.tableScroll}><table className={styles.dataTable}><thead><tr><th>Name</th><th>Email</th>{!admins&&<><th>Club</th><th>Job title</th>{original&&<><th>Mailing address</th><th>Club match (provisional)</th></>}</>}<th>{admins?'Account status':'Subscriptions'}</th><th>{admins?'Invited':original?'Imported':'Registered'}</th></tr></thead><tbody>{rows.map((row,i)=><tr key={row.id||row.user_id||row.email||i}><td><strong>{row.full_name||row.recipient_name||row.display_name||'Not specified'}</strong></td><td>{row.email||'—'}</td>{!admins&&<><td>{row.club_name||'—'}</td><td>{row.job_title||'—'}</td>{original&&<><td>{row.address||row.postcode||'—'}</td><td>{row.club_match_status||'—'}{row.suggested_club_uid&&<div className={styles.small}>UID: {row.suggested_club_uid}</div>}</td></>}</>}<td>{admins?<span className={styles.status}>{!row.active?'Disabled':row.activated_at?'Active':'Pending setup'}</span>:original?<>{magazineNames[row.magazine]} · {row.medium}</>:row.portal_subscriptions?.length?row.portal_subscriptions.map((s,j)=><div key={j}>{magazineNames[s.magazine]} · {s.medium} <span className={styles.small}>({s.status})</span></div>):'—'}</td><td>{formatDate(row.registered_at||row.imported_at||row.invited_at)}</td></tr>)}</tbody></table></div><div className={styles.pagination}>{page>1&&<a href={href(source,page-1)}>← Previous</a>}<span>Page {page} of {Math.max(1,Math.ceil(count/50))}</span>{page*50<count&&<a href={href(source,page+1)}>Next →</a>}</div></>:<div className={styles.empty}><strong>{q?'No matching records':original?'Original mailing list not imported':admins?'No administrator invitations':'No registered readers yet'}</strong><p>{q?'Try a different search.':original?'Legacy records will appear once the source lists have been imported.':admins?'Approved administrators will appear here.':'New reader accounts will appear here when registration opens.'}</p></div>}
- </section></>
+ return <>
+  <div className={styles.pageHeading}><div><p className={styles.kicker}>Reader records</p><h1>Users & subscribers</h1><p>Browse registered accounts and the original circulation records separately.</p></div></div>
+  <section className={styles.panel}>
+   <div className={styles.tabs}>{[['registered','Registered readers'],['original','Original subscribers'],['admins','Administrators']].map(([id,label])=><a key={id} href={href(id)} aria-current={source===id?'page':undefined} className={source===id?styles.tabActive:''}>{label}</a>)}</div>
+   <form className={styles.searchRow} action={base}>
+    <input type="hidden" name="source" value={source}/><input type="hidden" name="sort" value={sort}/><input type="hidden" name="dir" value={dir}/>
+    {preview&&<input type="hidden" name="tab" value="Users & subscribers"/>}
+    <label htmlFor="q" className={styles.visuallyHidden}>{original?'Search by recipient, club or postcode':'Search by name'}</label>
+    <input id="q" name="q" defaultValue={q} placeholder={original?'Search recipient, club or postcode':'Search by name'} maxLength={100}/><button type="submit" className={styles.save}>Search</button>
+    <span>{fmt(count)} {original?'subscription records':admins?'admin invitations':'reader accounts'}</span>
+   </form>
+   {error?<p className={styles.error}>Unable to load records. Please try again.</p>:rows.length?<>
+    <SubscriberTable key={source+'-'+sort+'-'+dir+'-'+page+'-'+q} rows={rows} source={source} q={q} sort={sort} dir={dir} preview={preview}/>
+    <div className={styles.pagination}>{page>1&&<a href={href(source,page-1)}>← Previous</a>}<span>Page {page} of {Math.max(1,Math.ceil(count/50))}</span>{page*50<count&&<a href={href(source,page+1)}>Next →</a>}</div>
+   </>:<div className={styles.empty}><strong>{q?'No matching records':original?'Original mailing list not imported':admins?'No administrator invitations':'No registered readers yet'}</strong><p>{q?'Try a different search.':original?'Legacy records will appear once the source lists have been imported.':admins?'Approved administrators will appear here.':'New reader accounts will appear here when registration opens.'}</p></div>}
+  </section>
+ </>;
 }

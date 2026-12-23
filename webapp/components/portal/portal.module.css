@@ -10,3 +10,27 @@
 @media(max-width:1120px){.adminPage{grid-template-columns:205px minmax(0,1fr)}.adminContent,.adminTop{padding-left:22px;padding-right:22px}.statGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.magazineGrid{grid-template-columns:1fr}.medium{padding:21px}.medium dl{gap:27px}}
 @media(max-width:760px){.authGrid{grid-template-columns:1fr}.authVisual{min-height:220px;padding:25px 22px}.authVisual h1{font-size:39px;margin:20px 0 11px}.authVisual p{font-size:15px}.mastheads{font-size:20px;gap:13px}.authCard{padding:34px 20px 50px;place-items:start center}.authContent h2{font-size:31px}.authHeader{height:64px;padding:0 17px}.adminPage{grid-template-columns:1fr}.sidebar{height:auto;min-height:0;position:static;padding:14px 12px 0}.sidebar .logo{margin:0 0 14px;padding:0 8px}.sidebarLabel{display:none}.sidebar nav{flex-direction:row;overflow-x:auto;gap:4px}.sidebar nav a{padding:12px 10px;min-height:46px;white-space:nowrap;font-size:12px;gap:6px}.sidebar nav a svg{width:16px;height:16px}.sidebar nav .navActive{border-left:0;border-bottom:3px solid var(--accent);padding-left:10px}.sidebarBottom{margin:0;flex-direction:row;justify-content:space-between;padding:10px 8px;font-size:12px}.adminTop{padding:13px 16px;min-height:65px}.breadcrumb{font-size:11px}.account strong{font-size:12px}.avatar{width:33px;height:33px}.previewBanner{padding:10px 16px;font-size:12px}.adminContent{padding:24px 15px 34px}.pageHeading h1{font-size:30px}.statGrid{gap:9px;margin-bottom:24px}.stat{padding:14px 12px}.stat>strong{font-size:26px}.stat>span{font-size:12px}.stat small{font-size:10px}.magazineGrid,.chartGrid{grid-template-columns:1fr;gap:13px;margin-bottom:24px}.magazineHead{padding:15px 16px}.magazineHead h3{font-size:19px}.medium{padding:17px 13px}.medium dl{gap:12px}.medium dd{font-size:19px}.donut{width:94px;height:94px}.donut>div{width:70px;height:70px}.donut strong{font-size:19px}.panel{padding:17px 13px}.routeForm{grid-template-columns:minmax(0,1fr) auto;gap:10px}.routeForm>div{grid-column:1/-1}.routeInput{grid-column:1/-1}.toggle{grid-column:1}.tabs a{padding:10px 7px;font-size:12px}.searchRow>span{margin-left:0}.searchRow input:not([type=hidden]){flex:1;width:min(180px,100%)}.pageHeading p:not(.kicker){font-size:14px}}
 @media(max-width:350px){.medium{gap:7px}.medium dl{gap:8px}.medium dt{font-size:10px}.medium dd{font-size:17px}.donut{width:82px;height:82px}.donut>div{width:63px;height:63px}.donut strong{font-size:17px}}
+
+/* Compact subscriber grid: long values never determine column widths. */
+.subscriberTable{table-layout:fixed;border-collapse:collapse;width:100%;text-align:left;font-size:13px;line-height:1.35}
+.subscriberTable th,.subscriberTable td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;min-width:0}
+.subscriberTable th{background:#f2f5ee;color:#485b4f;font-size:12px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subscriberTable th a{color:inherit}
+.sortHeader{display:flex;justify-content:space-between;align-items:center;gap:7px;min-width:0;white-space:nowrap}
+.sortHeader>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sortHeader:hover{color:#244f37;text-decoration:underline;text-underline-offset:3px}
+.sortIdle,.sortActive{font-size:15px;line-height:1;flex-shrink:0}
+.sortIdle{color:#83928a}
+.sortActive{color:#2c6856;font-weight:800}
+.cellText{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.subscriberTable tbody>tr:not(.recordDetail):hover,.recordOpen{background:#f6f8f3}
+.recordName{border:0;background:none;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;padding:0;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.recordName:hover .cellText{text-decoration:underline;text-underline-offset:3px}
+.recordChevron{color:#64786b;flex-shrink:0;font-size:15px;line-height:1}
+.recordDetail td{padding:18px 16px;background:#f5f7f1;white-space:normal}
+.recordDetail dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;margin:0}
+.recordDetail dt{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:4px}
+.recordDetail dd{margin:0;color:var(--ink);overflow-wrap:anywhere;white-space:normal}
+.tableScroll:focus-visible{outline:2px solid #7ba900;outline-offset:2px}
+@media(max-width:760px){.subscriberTable th,.subscriberTable td{padding:10px 10px}.recordDetail dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.recordDetail dl{max-width:min(920px,calc(100vw - 80px));position:sticky;left:0}
