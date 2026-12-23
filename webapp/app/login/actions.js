@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { portalConfigured, normalizeEmail, validPassword, portalOrigin } from '../../lib/portal-config.js';
 import { portalDb, portalAuth, consumePortalQuota } from '../../lib/portal-server.js';
 
-const genericSetup='If your account needs password setup, you’ll receive a secure email link. Check your inbox and junk folder.';
+const genericSetup='If your account is eligible for password setup or reset, you’ll receive a secure email link.';
 const unavailable='Account access is not enabled on this preview. No email has been sent.';
 async function emailSetup(email,reset=false){
   if(!portalConfigured())return {message:unavailable};
@@ -32,13 +32,13 @@ export async function beginLogin(_previous,form){
   const email=normalizeEmail(form.get('email'));
   if(!email)return {error:'Enter a valid email address.'};
   const result=await emailSetup(email);
-  return {email,stage:'password',message:result.message};
+  return {email,stage:'check-email',message:result.message};
 }
 export async function requestSetup(_previous,form){
   const email=normalizeEmail(form.get('email'));
   if(!email)return {error:'Enter a valid email address.'};
   const result=await emailSetup(email,true);
-  return {email,stage:'password',message:result.message};
+  return {email,stage:'check-email',message:result.message};
 }
 export async function signIn(_previous,form){
   const email=normalizeEmail(form.get('email'));
