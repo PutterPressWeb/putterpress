@@ -22,4 +22,4 @@ export async function proxy(request) {
   try{await supabase.auth.getUser();}catch{/* protected pages fail closed */}
   return response;
 }
-export const config={matcher:['/admin/:path*','/dashboard/:path*','/login','/setup-password']};
+export const config={matcher:['/admin/:path*','/dashboard/:path*','/login','/admin-register','/setup-password']};

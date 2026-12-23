@@ -17,7 +17,7 @@ function displayValues(row,source){
   date:formatDate(row.registered_at||row.imported_at||row.invited_at)
  };
 }
-export default function SubscriberTable({rows,source,q,sort,dir,preview}){
+export default function SubscriberTable({rows,source,q,sort,dir,filters,preview}){
  const columns=subscriberColumns(source);
  const [expanded,setExpanded]=useState(null);
  const original=source==='original';
@@ -27,7 +27,7 @@ export default function SubscriberTable({rows,source,q,sort,dir,preview}){
    <thead><tr>{columns.map(c=>{
     const active=sort===c.key;
     return <th key={c.key} scope="col" aria-sort={c.fields.length?(active?(dir==='asc'?'ascending':'descending'):'none'):undefined}>
-     {c.fields.length?<a className={styles.sortHeader} href={subscriberHref({preview,source,q,sort:c.key,dir:active&&dir==='asc'?'desc':'asc'})} title={'Sort by '+c.label+(active&&dir==='asc'?' descending':' ascending')}>
+     {c.fields.length?<a className={styles.sortHeader} href={subscriberHref({preview,source,q,filters,sort:c.key,dir:active&&dir==='asc'?'desc':'asc'})} title={'Sort by '+c.label+(active&&dir==='asc'?' descending':' ascending')}>
       <span>{c.label}</span><span aria-hidden="true" className={active?styles.sortActive:styles.sortIdle}>{active?(dir==='asc'?'↑':'↓'):'↕'}</span>
      </a>:c.label}
     </th>
@@ -44,7 +44,7 @@ export default function SubscriberTable({rows,source,q,sort,dir,preview}){
      </td>)}</tr>
      {open&&<tr className={styles.recordDetail}><td colSpan={columns.length}><dl>
       {columns.map(c=><div key={c.key}><dt>{original&&c.key==='match'?'Provisional club match':c.label}</dt><dd>{values[c.key]}</dd></div>)}
-      {original&&<><div><dt>Postcode</dt><dd>{row.postcode||'—'}</dd></div><div><dt>Provisional club UID</dt><dd>{row.suggested_club_uid||'—'}</dd></div></>}
+      {original&&<><div><dt>Registered</dt><dd>{row.is_registered?"Yes":"No"}</dd></div><div><dt>Postcode</dt><dd>{row.postcode||'—'}</dd></div><div><dt>Provisional club UID</dt><dd>{row.suggested_club_uid||'—'}</dd></div></>}
      </dl></td></tr>}
     </Fragment>
    })}</tbody>

@@ -28,7 +28,7 @@ async function emailSetup(email,reset=false){
   }catch{console.error('Portal password setup request failed');}
   return {message:genericSetup};
 }
-export async function beginLogin(_previous,form){
+export async function beginAdminRegistration(_previous,form){
   const email=normalizeEmail(form.get('email'));
   if(!email)return {error:'Enter a valid email address.'};
   const result=await emailSetup(email);

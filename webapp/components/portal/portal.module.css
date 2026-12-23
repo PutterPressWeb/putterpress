@@ -34,3 +34,22 @@
 .tableScroll:focus-visible{outline:2px solid #7ba900;outline-offset:2px}
 @media(max-width:760px){.subscriberTable th,.subscriberTable td{padding:10px 10px}.recordDetail dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .recordDetail dl{max-width:min(920px,calc(100vw - 80px));position:sticky;left:0}
+
+/* Mailing-list filters sit directly above the sortable result grid. */
+.filterGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;align-items:end;gap:10px;margin:0 0 14px}
+.filterGrid>div{min-width:0}
+.filterGrid>div>label{display:block;font-size:12px;font-weight:750;color:#43534c;margin:0 0 6px}
+.filterGrid select,.filterDropdown summary{width:100%;height:44px;border:1px solid #c5cec7;border-radius:6px;padding:9px 10px;background:#fff;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.filterDropdown{position:relative;min-width:0}
+.filterDropdown summary{display:flex;justify-content:space-between;align-items:center;gap:6px;list-style:none;white-space:nowrap}
+.filterDropdown summary::-webkit-details-marker{display:none}
+.filterDropdown summary>span:first-child{overflow:hidden;text-overflow:ellipsis}
+.filterMenu{position:absolute;z-index:20;min-width:max(100%,225px);top:calc(100% + 5px);left:0;border:1px solid #ccd5ca;background:white;border-radius:7px;padding:8px;box-shadow:0 8px 22px #14251820;max-height:290px;overflow:auto}
+.filterMenu>label{display:flex;align-items:center;gap:9px;font-size:13px;padding:7px 5px;cursor:pointer}
+.filterMenu input{width:16px;height:16px;flex-shrink:0;accent-color:#2c6856}
+.filterMenuActions{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 3px 0;margin-top:4px}
+.filterMenuActions button{border:0;color:#325d45;background:none;font-weight:700;font-size:12px;cursor:pointer;padding:5px}
+.filterBanner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;margin:0 0 11px;border:1px solid #a52833;background:#b32632;color:white;border-radius:6px;font-size:13px}
+.filterBanner a{font-weight:750;text-decoration:underline;text-underline-offset:3px;color:white}
+@media(max-width:1000px){.filterGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.filterGrid>.save{grid-column:1/-1;justify-self:start}}
+@media(max-width:450px){.filterGrid{gap:8px}.filterGrid select,.filterDropdown summary{font-size:12px;padding-inline:7px}.filterMenu{left:auto;right:0}}

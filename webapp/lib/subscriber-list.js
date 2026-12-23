@@ -1,3 +1,4 @@
+import {appendSubscriberFilters} from './subscriber-filters.js';
 // Shared, allowlisted table configuration. Query inputs never become raw SQL
 // or arbitrary PostgREST column names.
 const column=(key,label,width,fields)=>({key,label,width,fields});
@@ -49,12 +50,14 @@ export function subscriberOrder(source,key,direction){
 export function orderSubscribers(query,source,key,direction){
  return subscriberOrder(source,key,direction).reduce((q,{column,...options})=>q.order(column,options),query);
 }
-export function subscriberHref({preview=false,source='registered',q='',sort='name',dir='asc',page=1}={}){
+export function subscriberHref({preview=false,source='registered',q='',sort='name',dir='asc',page=1,filters}={}){
  const normalized=subscriberSort(source,sort,dir);
- return (preview?'/admin-preview':'/admin/subscribers')+'?'+new URLSearchParams({
+ const params=new URLSearchParams({
   ...(preview?{tab:'Users & subscribers'}:{}),source:subscriberSource(source),q,
   sort:normalized.sort,dir:normalized.dir,page:String(page)
  });
+ if(source==='original')appendSubscriberFilters(params,filters);
+ return (preview?'/admin-preview':'/admin/subscribers')+'?'+params;
 }
 export function sortSubscriberSamples(rows,source,key,direction){
  const orders=subscriberOrder(source,key,direction);

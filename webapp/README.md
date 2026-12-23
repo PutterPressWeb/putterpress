@@ -48,7 +48,7 @@ Form routes use fixed internal enquiry IDs, server-only database lookups, input 
 Keep GitHub, Vercel, Supabase, Resend and Cloudflare under company control. Use individual administrator logins and MFA, company billing and documented recovery details. Rotate secrets when a maintainer leaves, grant access only as needed and keep the lockfile committed.
 
 ## Reader and administrator portal
-- /login: shared email-first sign-in. Pending, explicitly approved administrators receive a setup link only when they request login; existing administrators can request a reset. Supabase verifies a single-use token and sets the password; the role is granted only after verified setup.
+- /login: shared email-and-password sign-in with a password reset link. /admin-register: separate invite-only first-time administrator setup URL; share only with approved administrators. Setup requests use generic responses and the approved invitation list. Supabase verifies a single-use token and sets the password; the role is granted only after verified setup.
 - /register: role selection. /tgb and /gk are permanent short reader entry routes that carry the magazine source to /register/reader. Reader/club/advertiser self-service workflows are not open yet.
 - /dashboard: verify the signed-in user's server-managed roles and direct an administrator to /admin. All admin views and updates recheck the role server-side.
 - /admin: circulation metrics; the percentage is the number of active, linked original subscriptions divided by the original completed list count. Missing imports are represented as unavailable, not zero. New registrations are counted separately.
@@ -60,3 +60,6 @@ Keep GitHub, Vercel, Supabase, Resend and Cloudflare under company control. Use 
 
 ### Original print circulation baseline
 The circulation reconciliation workbook provides original Alistair mailing records. Apply `db/legacy-mailing-provenance.sql` after `db/portal.sql` to retain source cells, sheet, row and provisional club UID/classification. Source data resides in the company database, never in the repository. Preserve all rows including duplicates/unmatched records; club link suggestions are not reader verification. Digital source lists are not yet supplied. Job titles are populated only where the original recipient field explicitly identifies a role.
+
+### Original subscriber filters
+Apply `db/original-subscriber-filters.sql` once after `db/portal.sql` and `db/legacy-mailing-provenance.sql`. This creates a service-only, security-invoker read-only view and admin-only filter options function. Filters are applied to the original mailing list before sorting and pagination. A registered record means a linked reader subscription; provisional club matches are independent. No mailing records are edited.
