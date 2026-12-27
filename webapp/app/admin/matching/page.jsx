@@ -20,7 +20,7 @@ function Search({params,q,placeholder='Search name or postcode',name='q'}){
 }
 function Pages({page,count,params}){return <div className={styles.pagination}>{page>1&&<a href={href({...params,page:page-1})}>← Previous</a>}<span>Page {page} of {Math.max(1,Math.ceil(count/size))}</span>{page*size<count&&<a href={href({...params,page:page+1})}>Next →</a>}</div>}
 function SourceTable({rows,guesses={},preferred}){
- return <div className={styles.tableScroll}><table className={styles.dataTable}><thead><tr><th>Original club / organisation</th><th>Postcode</th><th>Mailing records</th><th>Match status</th><th>Original suggestion</th><th></th></tr></thead><tbody>{rows.map(r=><tr key={r.group_key}><td><strong>{r.club_name||'Not specified'}</strong></td><td>{r.postcode||'—'}</td><td>{r.record_count}<div className={styles.small}>TGB {r.tgb_count} · GK {r.gk_count}</div></td><td>{r.match_status}</td><td>{guesses[r.group_key]||'—'}</td><td><a className={styles.reviewLink} href={href({group:r.group_key,preferred})}>Review →</a></td></tr>)}</tbody></table></div>
+ return <div className={styles.tableScroll}><table className={styles.dataTable}><thead><tr><th>Original club / organisation</th><th>Postcode</th><th>Mailing records</th><th>Match status</th><th>Review suggestion</th><th></th></tr></thead><tbody>{rows.map(r=><tr key={r.group_key}><td><strong>{r.club_name||'Not specified'}</strong></td><td>{r.postcode||'—'}</td><td>{r.record_count}<div className={styles.small}>TGB {r.tgb_count} · GK {r.gk_count}</div></td><td>{r.match_status}</td><td>{guesses[r.group_key]||'—'}</td><td><a className={styles.reviewLink} href={href({group:r.group_key,preferred})}>Review →</a></td></tr>)}</tbody></table></div>
 }
 export default async function MatchingPage({searchParams}){
  const account=await requireAdmin(), db=portalDb(), p=await searchParams;
@@ -33,7 +33,7 @@ export default async function MatchingPage({searchParams}){
   query=record?query.eq('id',record):query.eq('matching_group_key',group).eq('club_matched',false);
   const [rr,cc,ss]=await Promise.all([
    query.order('recipient_name').order('id').limit(100),
-   record?db.from('portal_club_match_candidates').select('club_uid,candidate_rank,evidence').eq('legacy_subscription_id',record).order('candidate_rank').limit(20):db.from('portal_unmatched_club_candidates').select('club_uid,candidate_rank,evidence,record_count').eq('group_key',group).order('candidate_rank').limit(30),
+   record?db.from('portal_review_club_candidates').select('club_uid,candidate_rank,evidence').eq('legacy_subscription_id',record).order('candidate_rank').limit(20):db.from('portal_unmatched_club_candidates').select('club_uid,candidate_rank,evidence,record_count').eq('group_key',group).order('candidate_rank').limit(30),
    term?clubSearch(db,term):Promise.resolve({data:[],error:null})
   ]);
   const rows=rr.data||[],cands=cc.data||[];
@@ -60,7 +60,7 @@ export default async function MatchingPage({searchParams}){
    {dr.error||cr.error||rq.error||!c?<p className={styles.error}>Unable to load club.</p>:<>
     <div className={styles.reviewTitle}><h2>{c.club_name}</h2><p>{[c.postcode,c.nation,c.uid].filter(Boolean).join(' · ')}</p><p>{c.address?.replaceAll(' | ', ', ')}</p></div>
     <h2>Possible original mailing records</h2><Search params={{side:'master',master}} q={q} placeholder="Search all unmatched mailing groups"/>
-    {rq.data?.length?<SourceTable rows={rq.data} guesses={evidence} preferred={master}/>:<div className={styles.empty}>{q?'No matching mailing groups.':'No original guesses for this club. Search the unmatched mailing groups above.'}</div>}
+    {rq.data?.length?<SourceTable rows={rq.data} guesses={evidence} preferred={master}/>:<div className={styles.empty}>{q?'No matching mailing groups.':'No reliable suggestions for this club. Search the unmatched mailing groups above.'}</div>}
     {q&&<Pages page={page} count={rq.count||0} params={{side:'master',master,q}}/>}
    </>}</section>;
  }else if(side==='master'){
