@@ -10,10 +10,10 @@ const size=30;
 const fmt=n=>Number(n??0).toLocaleString('en-GB');
 const href=params=>'/admin/matching?'+new URLSearchParams(Object.entries(params).filter(([,v])=>v!==undefined&&v!==null&&v!=='')).toString();
 const withSearch=(q,term,fields)=>term?q.or(fields.map(f=>f+'.ilike.*'+term+'*').join(',')):q;
-const clubSearch=(db,term)=>withSearch(db.from('portal_club_directory').select(clubFields),term,['club_name','postcode','uid']).order('club_name').limit(30);
+const clubSearch=(db,term)=>withSearch(db.from('portal_facility_search').select(clubFields),term,['club_name','alias_names','postcode','uid','operator_group']).order('club_name').limit(30);
 async function directoryFor(db,ids){
  const unique=[...new Set(ids.filter(validClubUid))];
- return unique.length?db.from('portal_club_directory').select(clubFields).in('uid',unique):{data:[],error:null};
+ return unique.length?db.from('portal_facility_search').select(clubFields).in('uid',unique):{data:[],error:null};
 }
 function Search({params,q,placeholder='Search name or postcode',name='q'}){
  return <form className={styles.searchRow} action="/admin/matching">{Object.entries(params).filter(([,v])=>v!==undefined&&v!==null&&v!=='').map(([k,v])=><input key={k} type="hidden" name={k} value={v}/>)}<label htmlFor={name} className={styles.visuallyHidden}>{placeholder}</label><input id={name} name={name} defaultValue={q} placeholder={placeholder} maxLength={100}/><button className={styles.save}>Search</button></form>;
@@ -45,11 +45,11 @@ export default async function MatchingPage({searchParams}){
    {rr.error||cc.error||dr.error||ss.error?<p className={styles.error}>Unable to load matching records.</p>:!rows.length?<div className={styles.empty}>No records remain in this review group.</div>:<>
     <div className={styles.reviewTitle}><h2>{rows[0].club_name||'Unidentified club'} {rows[0].postcode&&<span>· {rows[0].postcode}</span>}</h2><p>{fmt(rr.count)} mailing record{rr.count===1?'':'s'} · {record?rows[0].club_match_status:'Review the suggestions or search the directory'}</p></div>
     {rr.count>rows.length&&<p className={styles.notebox}>The first 100 records are shown. Review these, then return for the remaining records.</p>}
-    <Search params={{group,record,preferred}} q={term} name="clubSearch" placeholder="Search the full master directory"/>
+    <Search params={{group,record,preferred}} q={term} name="clubSearch" placeholder="Search the full master directory (including aliases)"/><p className={styles.small}><a className={styles.reviewLink} href={'/admin/facilities?'+new URLSearchParams({q:rows[0].club_name||''})}>Search facility directory / add a missing facility →</a>{record&&<> · <a className={styles.reviewLink} href={'/admin/facilities?'+new URLSearchParams({add:'1',q:rows[0].club_name||'',record})}>Add new facility →</a></>}</p>
     <ClubMatchForm records={rows} clubs={choices} preferred={selected} returnRecord={record}/>
    </>}</section>;
  }else if(master){
-  const [dr,cr]=await Promise.all([db.from('portal_club_directory').select(clubFields).eq('uid',master).maybeSingle(),db.from('portal_unmatched_club_candidates').select('group_key,candidate_rank,evidence').eq('club_uid',master).order('candidate_rank').limit(100)]);
+  const [dr,cr]=await Promise.all([db.from('portal_facility_search').select(clubFields).eq('uid',master).maybeSingle(),db.from('portal_unmatched_club_candidates').select('group_key,candidate_rank,evidence').eq('club_uid',master).order('candidate_rank').limit(100)]);
   const keys=[...new Set((cr.data||[]).map(c=>c.group_key))];
   let rq;
   if(q)rq=await withSearch(db.from('portal_unmatched_club_groups').select('*',{count:'exact'}),q,['club_name','postcode']).order('club_name').order('group_key').range((page-1)*size,page*size-1);
