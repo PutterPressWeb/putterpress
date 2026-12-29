@@ -8,7 +8,8 @@ export async function saveOwnRecord(_previous,form){
  if(!account)redirect('/login');
  const parsed=parseRecordEdit(form);
  if(!parsed)return {error:'Check your name, role and mailing address.'};
- const {data,error}=await portalDb().rpc('portal_save_record_edit',{actor:account.user.id,...parsed});
+ const {record_id,expected_revision,details}=parsed;
+ const {data,error}=await portalDb().rpc('portal_save_own_record_edit',{actor:account.user.id,record_id,expected_revision,details});
  if(error||!['saved','unchanged'].includes(data))return {error:recordEditError(data)};
  revalidatePath('/dashboard');revalidatePath('/admin/subscribers');
  redirect('/dashboard/records/'+parsed.record_id+'?saved='+data);
