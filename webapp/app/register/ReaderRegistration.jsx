@@ -18,7 +18,7 @@ export default async function ReaderRegistration({searchParams}) {
       <main id="reader-registration">
         <section className={styles.registration} id="get-started">
           <div className={styles.wrap}>
-              <div className={styles.brandRow + " " + styles.registrationBrands"} aria-label="The Golf Business and GreenKeeping">
+              <div className={styles.brandRow + " " + styles.registrationBrands} aria-label="The Golf Business and GreenKeeping">
                 <div className={styles.tgbMark} aria-label="The Golf Business">
                   <span>The Golf</span><span>Business<span className={styles.markDot}>.</span></span>
                 </div>
