@@ -28,7 +28,7 @@ export default async function ReaderRegistration({searchParams}) {
             <div className={styles.sectionHead}>
               <p className={styles.sectionLabel}>YOUR READER ACCOUNT</p>
               <h1>Let's get you started.</h1>
-              <p><strong>Already receiving one of our magazines?</strong> You need to register and check your details to continue receiving your magazine. New to our publications? Register for your free digital editions.</p>
+              <p><strong>Already receiving one of our magazines?</strong> You need to register and check your details to continue receiving your magazine. New to our publications? Register to subscribe to the print or digital editions of either magazine, or both.</p>
             </div>
             <RegistrationChoices source={params.source==='tgb'||params.source==='gk'?params.source:'web'} />
           </div>
@@ -53,8 +53,8 @@ export default async function ReaderRegistration({searchParams}) {
               </article>
               <article>
                 
-                <h3>Print subscription offers</h3>
-                <p>Register your interest in a paid printed subscription. Extra complimentary copies are only available at the discretion of the Editor.</p>
+                <h3>Printed magazines</h3>
+                <p>Prefer a printed copy? Register and we’ll guide you through the print subscription options available to you.</p>
               </article>
             </div>
           </div>
