@@ -1,6 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState,useActionState } from 'react';
+import {beginReaderRegistration} from '../login/actions';
+import portal from '../../components/portal/portal.module.css';
 import styles from './registration.module.css';
 
 const choices = [
@@ -8,8 +10,9 @@ const choices = [
   { id: 'new', label: 'I’m new to the magazines', description: 'Join our reader community and choose which free digital editions to receive.', action: 'Register as a reader', icon: 'device' },
 ];
 
-export default function RegistrationChoices() {
+export default function RegistrationChoices({source='web'}) {
   const [choice, setChoice] = useState(null);
+  const [state,submit,pending]=useActionState(beginReaderRegistration,{});
   return (
     <>
       <div className={styles.choiceGrid}>
@@ -32,8 +35,7 @@ export default function RegistrationChoices() {
         {choice && (
           <div className={styles.previewMessage}>
             <strong>{choice === 'existing' ? 'Checking your existing delivery details' : 'Registering for free digital editions'}</strong>
-            <p>This is a design preview. Reader registration is not open yet, and no personal details have been collected.</p>
-            <button type="button" onClick={() => setChoice(null)} className={styles.dismiss}>Got it</button>
+            {state.stage==='check-email'?<><p role="status"><strong>Check your inbox and junk folder.</strong> {state.message} If you already have a password, <a href="/login">log in</a> or request a reset there.</p></>:<div className={portal.authForm} style={{marginTop:16,maxWidth:520}}><form action={submit}><input name="source" type="hidden" value={source}/><label htmlFor="reader-email">Your email address</label><input id="reader-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com"/><p>We’ll send a secure link to verify your email and set your password. Your existing print deliveries won't change until we verify your claim.</p>{state.error&&<p className={portal.error} role="alert">{state.error}</p>}<button className={portal.primary} disabled={pending}>{pending?'Sending…':'Send verification link'} →</button></form><p>Already registered? <a href="/login">Log in</a></p></div>}
           </div>
         )}
       </div>

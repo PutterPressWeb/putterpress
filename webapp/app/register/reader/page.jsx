@@ -52,7 +52,7 @@ export default async function RegistrationPage({searchParams}) {
               <h2>Let's get you started.</h2>
               <p>Whether you already receive our magazines or would like to start reading them, you’re in the right place.</p>
             </div>
-            <RegistrationChoices />
+            <RegistrationChoices source={params.source==='tgb'||params.source==='gk'?params.source:'web'} />
             <p className={styles.reassurance}>Already on our mailing list? Registering will help us keep your delivery details up to date.</p>
           </div>
         </section>

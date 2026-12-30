@@ -6,18 +6,23 @@ import { portalDb, portalAuth, consumePortalQuota } from '../../lib/portal-serve
 
 const genericSetup='If your account is eligible for password setup or reset, you’ll receive a secure email link.';
 const unavailable='Account access is not enabled on this preview. No email has been sent.';
-async function emailSetup(email,reset=false){
+async function emailSetup(email,mode='admin',source='web'){
   if(!portalConfigured())return {message:unavailable};
   try {
     const db=portalDb();
     if(!await consumePortalQuota(db,email,'setup'))return {message:genericSetup};
     const invite=await db.from('portal_admin_invites').select('active,activated_at').eq('email',email).eq('active',true).maybeSingle();
-    if(invite.error || !invite.data || (!reset && invite.data.activated_at))return {message:genericSetup};
+    if(invite.error)return {message:genericSetup};
+    const profile=await db.from('portal_profiles').select('user_id').eq('email',email).limit(1);
+    if(profile.error)return {message:genericSetup};
+    if(mode==='admin'&&(!invite.data||invite.data.activated_at))return {message:genericSetup};
+    if(mode==='reader'&&(invite.data||profile.data.length))return {message:genericSetup};
+    if(mode==='reset'&&!invite.data&&!profile.data.length)return {message:genericSetup};
     // Admin generateLink creates a one-time email token without sending it.
     // Custom Resend message avoids relying on Supabase's default SMTP.
     const link=await db.auth.admin.generateLink({type:'magiclink',email});
     if(link.error || !link.data?.properties?.hashed_token)return {message:genericSetup};
-    const url=portalOrigin+'/setup-password#token='+encodeURIComponent(link.data.properties.hashed_token);
+    const url=portalOrigin+'/setup-password#token='+encodeURIComponent(link.data.properties.hashed_token)+'&source='+encodeURIComponent(source);
     const mail=await fetch('https://api.resend.com/emails',{
       method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},
       body:JSON.stringify({from:process.env.CONTACT_FROM,to:[email],subject:'Set up your Putter Press password',
@@ -34,10 +39,16 @@ export async function beginAdminRegistration(_previous,form){
   const result=await emailSetup(email);
   return {email,stage:'check-email',message:result.message};
 }
+export async function beginReaderRegistration(_previous,form){
+  const email=normalizeEmail(form.get('email')),source=['tgb','gk'].includes(form.get('source'))?form.get('source'):'web';
+  if(!email)return {error:'Enter a valid email address.'};
+  const result=await emailSetup(email,'reader',source);
+  return {email,stage:'check-email',message:result.message};
+}
 export async function requestSetup(_previous,form){
   const email=normalizeEmail(form.get('email'));
   if(!email)return {error:'Enter a valid email address.'};
-  const result=await emailSetup(email,true);
+  const result=await emailSetup(email,'reset');
   return {email,stage:'check-email',message:result.message};
 }
 export async function signIn(_previous,form){
@@ -68,15 +79,16 @@ export async function setPassword(_previous,form){
     if(verified.error||!user?.email_confirmed_at||!user.email)return {error:'This setup link is invalid or expired. Request a new link from the login page.'};
     const db=portalDb();
     const invite=await db.from('portal_admin_invites').select('user_id').eq('email',user.email.toLowerCase()).eq('active',true).maybeSingle();
-    if(invite.error||!invite.data||(invite.data.user_id && invite.data.user_id!==user.id)){
+    if(invite.error||(invite.data?.user_id && invite.data.user_id!==user.id)){
       await auth.auth.signOut({scope:'local'});return {error:'This account is not eligible for setup.'};
     }
     const changed=await auth.auth.updateUser({password});
     if(changed.error){await auth.auth.signOut({scope:'local'});return {error:'Password could not be set. Request a fresh setup link and try again.'};}
-    const activated=await db.rpc('portal_activate_admin',{actor:user.id,verified_email:user.email.toLowerCase()});
-    if(activated.error||activated.data!==true){await auth.auth.signOut({scope:'local'});return {error:'Account activation could not be completed. Please request a new setup link.'};}
+    if(invite.data){const activated=await db.rpc('portal_activate_admin',{actor:user.id,verified_email:user.email.toLowerCase()});
+    if(activated.error||activated.data!==true){await auth.auth.signOut({scope:'local'});return {error:'Account activation could not be completed. Please request a new setup link.'};}}
   }catch{if(auth)try{await auth.auth.signOut({scope:'local'});}catch{}return {error:'Unable to set your password. Please request a new link.'};}
-  redirect('/dashboard');
+  const source=['tgb','gk'].includes(form.get('source'))?form.get('source'):'web';
+  redirect('/dashboard?source='+source);
 }
 export async function signOut(){
   try{if(portalConfigured()){const auth=await portalAuth();await auth.auth.signOut({scope:'local'});}}catch{}
