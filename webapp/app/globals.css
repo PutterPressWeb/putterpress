@@ -186,3 +186,13 @@
 .header-login:hover,.header-login:focus-visible{background:#c6f21d;color:#091119}
 @media(max-width:1050px){.header-actions{gap:15px}.header-actions .nav{gap:17px}.header-login{padding:0 11px}}
 @media(max-width:760px){.header-actions{gap:12px}.header-actions .menu-toggle{order:2}.header-actions .header-login{order:1;min-height:38px;padding:0 11px;font-size:11px}.header-actions .nav{gap:0}}
+
+/* Launch navigation: apply the desktop offset to the whole navigation row,
+   rather than to the text links alone, so the login control shares their centre. */
+.header-actions{flex:0 0 auto;align-items:center}.header-actions .nav{align-items:center}.header-actions .header-login{flex-shrink:0}
+@media(min-width:1241px){.site-header .header-actions{padding-top:44px}.site-header .header-actions .nav{padding-top:0;gap:clamp(15px,2.2vw,34px)}}
+/* Collapse the links before the large masthead and account button collide. */
+@media(max-width:1240px){.site-header{align-items:center;padding-top:0;gap:12px}.header-actions{padding-top:0;gap:10px}.header-actions .menu-toggle{display:flex;order:2;flex-direction:column;gap:7px;border:0;background:transparent;padding:11px;z-index:20}.header-actions .menu-toggle span{display:block;width:27px;height:2px;background:var(--white)}.header-actions .header-login{order:1;min-height:42px}.header-actions .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#0b1720;border-bottom:1px solid #374c53;padding:20px clamp(20px,4vw,70px);flex-direction:column;align-items:stretch;gap:12px;max-height:calc(100dvh - 110px);overflow-y:auto}.header-actions .nav.open{display:flex}.header-actions .nav a{font-size:13px;white-space:normal;min-height:40px}}
+@media(min-width:1101px) and (max-width:1240px){.site-header{height:154px}}
+@media(min-width:901px) and (max-width:1100px){.site-header{height:112px}}
+@media(max-width:650px){.site-header{height:88px;gap:8px}.site-header .brand{gap:6px}.site-header .brand img{width:clamp(55px,16vw,104px);height:clamp(39px,11vw,66px)}.site-header .brand-type{font-size:clamp(19px,5vw,30px)!important}.header-actions{gap:5px}.header-actions .menu-toggle{padding:10px}.header-actions .header-login{min-height:42px;padding:0 10px}.header-actions .nav{max-height:calc(100dvh - 88px)}}

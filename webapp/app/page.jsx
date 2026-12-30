@@ -22,7 +22,7 @@ export default function Home() {
 <p className="eyebrow"><span className="eyebrow-line"></span> SPECIALIST GOLF INDUSTRY PUBLISHING</p>
 <h1 id="hero-title">Two established<br/>titles. <span>One specialist<br/>publisher.</span></h1>
 <p className="hero-subtitle">The Golf Business and GreenKeeping — trusted specialist reporting for the people behind golf.</p>
-<a className="button button-outline" href="#contact">GET IN TOUCH <span aria-hidden="true">↗</span></a>
+<a className="button button-outline" href="/register">REGISTER FOR MY COPY <span aria-hidden="true">↗</span></a>
 </div>
 <div className="hero-bottom container"><span>PUTTER PRESS / THE GOLF BUSINESS + GREENKEEPING</span><span>01 — 04</span></div>
 </section>
