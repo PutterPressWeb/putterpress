@@ -1,6 +1,6 @@
 'use client';
 
-import { useState,useActionState } from 'react';
+import { useState,useActionState,useEffect,useRef } from 'react';
 import {beginReaderRegistration} from '../login/actions';
 import portal from '../../components/portal/portal.module.css';
 import styles from './registration.module.css';
@@ -13,6 +13,13 @@ const choices = [
 export default function RegistrationChoices({source='web'}) {
   const [choice, setChoice] = useState(null);
   const [state,submit,pending]=useActionState(beginReaderRegistration,{});
+  const previewRef=useRef(null);
+  useEffect(()=>{
+    if(!choice||!previewRef.current)return;
+    const preview=previewRef.current;
+    preview.focus({preventScroll:true});
+    preview.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  },[choice]);
   return (
     <>
       <div className={styles.choiceGrid}>
@@ -31,7 +38,7 @@ export default function RegistrationChoices({source='web'}) {
           </article>
         ))}
       </div>
-      <div aria-live="polite" id="registration-preview">
+      <div aria-live="polite" id="registration-preview" ref={previewRef} tabIndex={-1} role="region" aria-label="Email verification" style={{scrollMarginTop:24}}>
         {choice && (
           <div className={styles.previewMessage}>
             <strong>{choice === 'existing' ? 'Checking your existing delivery details' : 'Registering for your magazine subscriptions'}</strong>
