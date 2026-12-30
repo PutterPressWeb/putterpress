@@ -67,7 +67,7 @@ export default async function RegistrationPage({searchParams}) {
               <article>
                 
                 <h3>Free digital editions</h3>
-                <p>Receive The Golf Business, GreenKeeping or both by email.</p>
+                <p>Receive The Golf Business, GreenKeeping or both by email — free for every reader, with no limit per club or course.</p>
               </article>
               <article>
                 
@@ -77,7 +77,7 @@ export default async function RegistrationPage({searchParams}) {
               <article>
                 
                 <h3>Print subscription offers</h3>
-                <p>Find out about discounted printed subscriptions when available.</p>
+                <p>Register your interest in a paid printed subscription. Extra complimentary copies are only available at the discretion of the Editor.</p>
               </article>
             </div>
           </div>

@@ -12,7 +12,7 @@ export default function SubscribersView({rows=[],count=0,source='registered',q='
  const filterKey=JSON.stringify(filters);
  const clearHref=subscriberHref({preview,source,q,sort,dir});
  return <>
-  <div className={styles.pageHeading}><div><p className={styles.kicker}>Reader records</p><h1>Users & subscribers</h1><p>Browse registered accounts and the original circulation records separately.</p></div></div>
+  <div className={styles.pageHeading}><div><p className={styles.kicker}>Reader records</p><h1>Users & subscribers</h1><p>Browse registered accounts and the original circulation records separately.</p></div>{!preview&&<a className={styles.save} href="/admin/email-preferences">Email preferences →</a>}</div>
   <section className={styles.panel}>
    <div className={styles.tabs}>{[['registered','Registered readers'],['original','Original subscribers'],['admins','Administrators']].map(([id,label])=><a key={id} href={href(id)} aria-current={source===id?'page':undefined} className={source===id?styles.tabActive:''}>{label}</a>)}</div>
    <form action={base}>
