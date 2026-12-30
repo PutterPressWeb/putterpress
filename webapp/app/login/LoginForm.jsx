@@ -1,6 +1,7 @@
 'use client';
 import {useActionState,useState} from 'react';
 import {signIn,requestSetup} from './actions';
+import PasswordInput from '../../components/portal/PasswordInput';
 import styles from '../../components/portal/portal.module.css';
 
 export default function LoginForm({enabled}){
@@ -17,15 +18,15 @@ export default function LoginForm({enabled}){
     <label htmlFor="email">Email address</label>
     <input id="email" name="email" type="email" autoComplete="email" inputMode="email" required placeholder="you@example.com" value={email} onChange={e=>setEmail(e.target.value)}/>
     <label htmlFor="password">Password</label>
-    <input id="password" type="password" name="password" autoComplete="current-password" required maxLength={128}/>
+    <PasswordInput id="password" name="password" autoComplete="current-password"/>
     {login.error&&<p role="alert" className={styles.error}>{login.error}</p>}
     <button className={styles.primary} disabled={signing||resending}>{signing?'Signing in…':'Log in'} <span>→</span></button>
    </form>
-   <form action={sendReset}>
+   <div className={styles.loginHelp}><form action={sendReset}>
     <input type="hidden" name="email" value={email}/>
     {reset.error&&<p role="alert" className={styles.error}>{reset.error}</p>}
     <button className={styles.textButton} disabled={resending||signing}>{resending?'Requesting…':'Forgot your password?'}</button>
-   </form>
+   </form><a href="/forgot-email">Forgot your login email?</a></div>
    <p className={styles.authFoot}>New to Putter Press? <a href="/register">Create an account</a></p>
   </>}
  </div>;

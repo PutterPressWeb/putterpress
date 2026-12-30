@@ -9,12 +9,12 @@ export function ContactFields({preferences,accountEmail}){
  const [delivery,setDelivery]=useState(preferences?.delivery_address||'account');
  return <>
  <fieldset className={styles.preferenceGroup}><legend>Email addresses</legend>
- <p className={styles.muted}>Your verified login email: <strong>{accountEmail}</strong>. We encourage you to use your business email wherever possible.</p>
+ <p className={styles.muted}>Your verified login email: <strong>{accountEmail}</strong>. We encourage you to use your business email wherever possible. Adding and verifying your personal email helps you remember your login if you change club or employer.</p>
  <label className={styles.choiceLabel}><input type="radio" name="account_email_kind" value="business" checked={kind==='business'} onChange={()=>setKind('business')}/>This is my business email address</label>
  <label className={styles.choiceLabel}><input type="radio" name="account_email_kind" value="personal" checked={kind==='personal'} onChange={()=>setKind('personal')}/>This is my personal email address</label>
  <label htmlFor="additional-email">{kind==='business'?'Personal email address':'Business email address'} (optional)</label>
  <input id="additional-email" name="additional_email" type="email" autoComplete="email" maxLength={254} value={additional} onChange={event=>{setAdditional(event.target.value);if(event.target.value.trim().toLowerCase()!==preferences?.additional_email)setDelivery('account');}} placeholder={kind==='business'?'you@example.com':'you@yourclub.co.uk'}/>
- {additional&&<p className={styles.muted}>{verified?'Additional address verified.':'Save this address, then verify it from your account before choosing it for email delivery.'}</p>}
+ {additional&&<p className={styles.muted}>{verified?'Additional address verified — you can also use it to request a login email reminder.':'Save and verify this address before choosing it for email delivery. A verified additional address can also be used to request a login email reminder.'}</p>}
  <label htmlFor="delivery-address">Send my magazines and selected updates to</label>
  <select id="delivery-address" name="delivery_address" value={verified?delivery:'account'} onChange={event=>setDelivery(event.target.value)}><option value="account">My login email</option>{verified&&<option value="additional">My additional email</option>}</select>
  </fieldset>
