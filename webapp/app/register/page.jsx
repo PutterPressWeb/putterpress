@@ -1,4 +1,11 @@
-import AuthShell from '../../components/portal/AuthShell';
-import styles from '../../components/portal/portal.module.css';
-export const metadata={title:'Register | Putter Press',robots:{index:false,follow:false}};
-export default function Register(){return <AuthShell title="Create your account" subtitle="Tell us how you’re connected with our publications."><div className={styles.authForm}><a className={styles.primary} href="/register/reader">I'm a reader <span>→</span></a><a className={styles.primary} href="/register/reader?role=club">I represent a golf club <span>→</span></a><div className={styles.notebox} style={{marginTop:14}}><strong>I'm an advertiser</strong><p style={{margin:'7px 0 0'}}>Advertiser registration is coming soon. <a href="/#contact">Contact our commercial team.</a></p></div><p className={styles.authFoot}>Already have an account? <a href="/login">Log in</a></p></div></AuthShell>}
+import ReaderRegistration from './ReaderRegistration';
+
+export const metadata = {
+  title: 'Reader registration | The Golf Business & GreenKeeping | Putter Press',
+  description: 'Register to receive free digital editions of The Golf Business and GreenKeeping, or check and update your existing magazine delivery details.',
+  robots: { index: false, follow: false },
+};
+
+export default function Register({searchParams}) {
+  return <ReaderRegistration searchParams={searchParams} />;
+}

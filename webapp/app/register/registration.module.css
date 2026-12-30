@@ -34,7 +34,7 @@
 .registration{padding:57px 0 50px;scroll-margin-top:20px}
 .sectionHead{max-width:690px;margin-bottom:26px}
 .sectionLabel{color:#526711}
-.sectionHead h2{font-size:clamp(31px,3.7vw,46px);font-weight:800;letter-spacing:-.045em;line-height:1.1;margin:0 0 11px}
+.sectionHead :is(h1,h2){font-size:clamp(31px,3.7vw,46px);font-weight:800;letter-spacing:-.045em;line-height:1.1;margin:0 0 11px}
 .sectionHead>p:not(.sectionLabel){font-size:16px;line-height:1.55;color:#586362;margin:0}
 .choiceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .choiceCard{padding:26px 29px 27px;border:1px solid #d8ded3;background:#fff;border-radius:10px;display:flex;align-items:flex-start;flex-direction:column;position:relative;box-shadow:0 4px 14px #131e1007}
@@ -75,10 +75,15 @@
 .hero h1{font-size:clamp(38px,10.3vw,56px);line-height:1.03;letter-spacing:-.05em;margin-bottom:15px}.desktopBreak{display:none}
 .intro{font-size:16px;line-height:1.5;margin-bottom:21px}
 .primary{width:100%;min-height:56px}.heroNote{font-size:12px;margin-top:11px}
-.registration{padding:34px 0 34px;scroll-margin-top:12px}.sectionHead{margin-bottom:21px}.sectionLabel{font-size:10px}.sectionHead h2{font-size:31px}.sectionHead>p:not(.sectionLabel){font-size:15px}
+.registration{padding:34px 0 34px;scroll-margin-top:12px}.sectionHead{margin-bottom:21px}.sectionLabel{font-size:10px}.sectionHead :is(h1,h2){font-size:31px}.sectionHead>p:not(.sectionLabel){font-size:15px}
 .choiceGrid{grid-template-columns:1fr;gap:12px}.choiceCard{padding:20px 18px;display:grid;grid-template-columns:43px 1fr;align-items:center;column-gap:14px;row-gap:10px}.choiceIcon{width:43px;height:43px;margin:0;grid-column:1;grid-row:1}.choiceIcon svg{width:25px;height:25px}.choiceCard h3{grid-column:2;grid-row:1;font-size:20px;margin:0}.choiceCard p{grid-column:1/-1;font-size:15px;line-height:1.5;margin:0 0 4px}.choiceButton,.choiceSecondary{grid-column:1/-1}
 .reassurance{font-size:13px;margin-top:16px}.benefits{padding:31px 0 34px}.benefitGrid{grid-template-columns:1fr;gap:19px}.benefitGrid article{padding-top:14px}.benefitIcon{margin-bottom:7px}.benefitGrid h3{font-size:18px}
 .footerInner{align-items:flex-start;flex-direction:column;gap:9px}.footerLinks{gap:21px}.footerLinks a{min-height:44px;display:inline-flex;align-items:center}
 }
 @media(max-width:355px){.wrap{width:calc(100% - 28px)}.brandRow{gap:11px}.gkMark{font-size:22px}.tgbMark{font-size:21px}.hero h1{font-size:37px}.headerLabel{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.page *{scroll-behavior:auto!important;transition:none!important}}
+
+.registrationBrands{margin-bottom:26px;color:var(--ink)}
+.registrationBrands .markDot{color:#648000}
+.registrationBrands .brandDivider{background:#c9d2c5}
+@media(max-width:600px){.registrationBrands{margin-bottom:22px}.registration{padding-top:26px}}
